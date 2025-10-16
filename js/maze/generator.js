@@ -143,19 +143,3 @@ function shortestPath(g, sx, sy, tx, ty) {
   }
   return { mask, length };
 }
-
-function isReachable(g, sx, sy, tx, ty) {
-  const W = g.w;
-  const seen = new Uint8Array(g.w * g.h);
-  const stack = [[sx, sy]]; seen[sy * W + sx] = 1;
-  while (stack.length) {
-    const [x, y] = stack.pop();
-    if (x === tx && y === ty) return true;
-    for (const [dx, dy] of [[1,0],[-1,0],[0,1],[0,-1]]) {
-      const nx = x + dx, ny = y + dy, i = ny * W + nx;
-      if (!g.inBounds(nx, ny) || g.get(nx, ny) === 1 || seen[i]) continue;
-      seen[i] = 1; stack.push([nx, ny]);
-    }
-  }
-  return false;
-}
